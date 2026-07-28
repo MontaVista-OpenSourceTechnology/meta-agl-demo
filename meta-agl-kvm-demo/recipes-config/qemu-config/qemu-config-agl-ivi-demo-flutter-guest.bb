@@ -17,6 +17,8 @@ QEMU_UNIT = "agl-qemu-runner@${QEMU_IMAGE}.service"
 VHOST_USER_QEMU_OPTS = ""
 VHOST_USER_QEMU_OPTS:append = " -device vhost-user-rtc,chardev=rtc,id=rtc \
     -chardev socket,path=/run/vhost-user/rtc.sock,id=rtc"
+VHOST_USER_QEMU_OPTS:append = " -device vhost-user-media-pci,chardev=media,id=media \
+    -chardev socket,path=/run/vhost-user/media.sock,id=media"
 
 do_install() {
     # Install template unit links
@@ -36,6 +38,12 @@ do_install() {
 	[Unit]
 	Requires=vhost-device-rtc.service
 	After=vhost-device-rtc.service
+	EOF
+    install -d ${D}${systemd_system_unitdir}/${QEMU_UNIT}.d
+    cat <<-EOF > ${D}${systemd_system_unitdir}/${QEMU_UNIT}.d/vhost-device-media.conf
+	[Unit]
+	Requires=vhost-device-media.service
+	After=vhost-device-media.service
 	EOF
 }
 

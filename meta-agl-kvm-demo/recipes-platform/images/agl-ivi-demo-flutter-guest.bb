@@ -10,3 +10,6 @@ IMAGE_INSTALL += " \
     agl-compositor-init-pipewire \
     weston-ini-conf-remoting-kvm \
 "
+
+# Add VirtIO specific configuration for camera-gstreamer
+IMAGE_INSTALL:append = " camera-gstreamer-conf-virtio"
