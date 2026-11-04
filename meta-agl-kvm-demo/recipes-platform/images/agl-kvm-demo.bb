@@ -24,6 +24,7 @@ IMAGE_INSTALL += " \
     screen \
     simple-can-simulator \
     alsa-utils \
+    packagegroup-agl-virtio-backends \
 "
 
 # Potential size reduction options

@@ -14,6 +14,10 @@ do_compile[noexec] = "1"
 QEMU_IMAGE = "agl-ivi-demo-flutter-guest"
 QEMU_UNIT = "agl-qemu-runner@${QEMU_IMAGE}.service"
 
+VHOST_USER_QEMU_OPTS = ""
+VHOST_USER_QEMU_OPTS:append = " -device vhost-user-rtc,chardev=rtc,id=rtc \
+    -chardev socket,path=/run/vhost-user/rtc.sock,id=rtc"
+
 do_install() {
     # Install template unit links
     install -d ${D}${systemd_system_unitdir}
@@ -24,6 +28,15 @@ do_install() {
     # Install conf file
     install -d ${D}${sysconfdir}/agl-qemu-runner
     install -m 0644 ${UNPACKDIR}/${QEMU_IMAGE}.conf ${D}${sysconfdir}/agl-qemu-runner/
+
+    echo 'QEMU_EXTRA_OPT="${@' '.join(d.getVar('VHOST_USER_QEMU_OPTS').split())}"' \
+    >> ${D}${sysconfdir}/agl-qemu-runner/${QEMU_IMAGE}.conf
+    install -d ${D}${systemd_system_unitdir}/${QEMU_UNIT}.d
+    cat <<-EOF > ${D}${systemd_system_unitdir}/${QEMU_UNIT}.d/vhost-device-rtc.conf
+	[Unit]
+	Requires=vhost-device-rtc.service
+	After=vhost-device-rtc.service
+	EOF
 }
 
 FILES:${PN} += "${systemd_system_unitdir}"
