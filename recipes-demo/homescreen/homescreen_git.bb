@@ -28,7 +28,7 @@ SRC_URI = "git://gerrit.automotivelinux.org/gerrit/apps/homescreen;protocol=http
            file://kuksa.toml \
            file://homescreen.token \
            "
-SRCREV = "64356028637665f8762bd0c4845f630c17f25f10"
+SRCREV = "189f73677e0f1fb3469e0b4ad91cb311d6cf8ba7"
 
 inherit meson pkgconfig systemd meson_qt6_path
 
