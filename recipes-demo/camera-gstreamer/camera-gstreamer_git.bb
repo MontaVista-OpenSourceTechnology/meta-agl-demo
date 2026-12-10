@@ -14,7 +14,7 @@ DEPENDS = " \
 PV = "1.0+git${SRCPV}"
 
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/apps/camera-gstreamer;protocol=https;branch=${AGL_BRANCH}"
-SRCREV  = "97faa830c65258ba8b60fa53cdbfb3f9d810abb3"
+SRCREV  = "0f3fa978e625d36cf97e09fa1146000e237d98f1"
 
 inherit meson pkgconfig agl-app
 
